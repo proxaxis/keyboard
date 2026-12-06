@@ -1,0 +1,15 @@
+services:
+  app:
+    build:
+      context: .
+      dockerfile: Dockerfile.app
+    image: keyboard-app:latest
+    container_name: keyboard_app
+    volumes:
+      - ./app:/app
+      - gradle-cache:/home/devuser/.gradle
+    tty: true
+    stdin_open: true
+
+volumes:
+  gradle-cache:
